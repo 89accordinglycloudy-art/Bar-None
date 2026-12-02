@@ -51,17 +51,17 @@ function mulberry32(seed) {
 // browser the bank's script tag loads first and lands on
 // window.BarNoneBank; in Node it is required directly. This file is logic
 // only and refuses to boot without the bank.
-let BarNoneBank = null;
-if (typeof window !== 'undefined' && window.BarNoneBank) BarNoneBank = window.BarNoneBank;
-else if (typeof require === 'function') { try { BarNoneBank = require('./trainer-bank.js'); } catch (e) { BarNoneBank = null; } }
-if (!BarNoneBank || !BarNoneBank.TONE_PACKS)
+let BankData = null;
+if (typeof window !== 'undefined' && window.BarNoneBank) BankData = window.BarNoneBank;
+else if (typeof require === 'function') { try { BankData = require('./trainer-bank.js'); } catch (e) { BankData = null; } }
+if (!BankData || !BankData.TONE_PACKS)
   throw new Error('BAR NONE Trainer: content bank missing — trainer-bank.js must load before trainer-core.js');
-const TONE_PACKS = BarNoneBank.TONE_PACKS;
-const BANK_META = BarNoneBank.bankMeta || null;
+const PACKS = BankData.TONE_PACKS;
+const BANK_META = BankData.bankMeta || null;
 
 // ---------- Imagery banks ----------
 const SLOT_KEYS = { obj: 'objects', place: 'places', verb: 'verbs', det: 'details' };
-function getPack(packId) { return TONE_PACKS[packId] || null; }
+function getPack(packId) { return PACKS[packId] || null; }
 function getTopic(pack, topicName) {
   if (!pack) return null;
   return pack.topics.find(t => t.name === topicName) || pack.topics[0] || null;
@@ -481,7 +481,7 @@ function formatSongText(input) {
 }
 
 const TrainerCore = {
-  TONE_PACKS, bankMeta: BANK_META, CHALLENGE_DEFS, DRILLS,
+  TONE_PACKS: PACKS, bankMeta: BANK_META, CHALLENGE_DEFS, DRILLS,
   countSyllables, barSyllables, endWord, rhymeKey, mulberry32,
   getPack, getTopic, effectiveBank, flatBank, namesTopic, topicWords, barOnTopic,
   newSessionGen, generateCandidates, dealChallenge, makeChallenge, checkChallenge,
